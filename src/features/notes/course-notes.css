@@ -1,0 +1,84 @@
+.course-heading,
+.course-tile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #18243d;
+  overflow-wrap: anywhere;
+}
+
+.course-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 18px 0 24px;
+}
+.course-heading:first-child {
+  margin-top: 0;
+}
+.course-heading h1 {
+  font-size: 26px;
+  margin: 0;
+  font-weight: 700;
+}
+.course-heading > div > span,
+.course-tile div span,
+.course-panel details > span {
+  color: #62708a;
+}
+.course-label {
+  margin: 26px 0 14px;
+  font-size: 18px;
+  font-weight: 650;
+}
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: 16px;
+}
+.course-panel,
+.course-tile {
+  background: white;
+  padding: 24px;
+  border-radius: 14px;
+  border: 1px solid #e2e7f0;
+  overflow-wrap: anywhere;
+}
+.course-description {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.course-tile:hover {
+  border-color: #a8b9f2;
+  box-shadow: 0 4px 12px #23315b0a;
+}
+.course-tile div {
+  flex: 1;
+  min-width: 0;
+}
+.course-tile h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 650;
+}
+.course-tile > .anticon:first-child {
+  font-size: 26px;
+}
+.course-tile > .anticon:last-child {
+  color: #8290a8;
+}
+.course-panel details + details {
+  margin-top: 14px;
+}
+.course-panel summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+.course-panel details[open] summary {
+  margin-bottom: 12px;
+}
+@media (max-width: 600px) {
+  .course-tile,
+  .course-panel {
+    padding: 16px;
+  }
+}
