@@ -1,0 +1,269 @@
+.stats-page {
+  container-type: inline-size;
+  display: grid;
+  gap: 20px;
+  color: #62708a;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-title,
+.stats-period,
+.stats-course-label,
+.stats-course-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stats-title :is(h1, h2),
+.stats-page strong {
+  margin: 0;
+  font-weight: 600;
+  color: #18243d;
+  line-height: 1.4;
+}
+
+.stats-title h1 {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.stats-title h2 {
+  font-size: 18px;
+}
+
+.stats-panel {
+  min-width: 0;
+  padding: 22px 24px;
+  background: white;
+  border: 1px solid #e2e7f0;
+  border-radius: 14px;
+  box-shadow: 0 2px 5px #1e365704;
+}
+
+.stats-panel p {
+  margin: 12px 0 0;
+  font-size: 13px;
+}
+
+.stats-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 20px;
+}
+
+.stats-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.stats-metrics > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-left: 8%;
+}
+
+.stats-metrics > div + div {
+  border-left: 1px solid #e2e7f0;
+}
+
+.stats-symbol {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  font-size: 20px;
+  color: #3659cf;
+  background: #edf1ff;
+}
+
+.stats-finished {
+  color: #008563;
+  background: #e5f7f1;
+}
+
+.stats-pending {
+  color: #b8660f;
+  background: #fff4dd;
+}
+
+.stats-metrics strong,
+.stats-period strong {
+  display: block;
+  font-weight: 700;
+  font-size: 28px;
+}
+
+.stats-period {
+  margin: 16px 0;
+}
+
+.stats-period strong {
+  display: inline;
+}
+
+.stats-period label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stats-chart {
+  width: 100%;
+  height: 190px;
+}
+
+.stats-key {
+  margin: 20px 0 4px;
+  font-size: 13px;
+}
+
+.stats-key span::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 3px;
+}
+
+.stats-key span + span {
+  margin-left: 16px;
+}
+
+.stats-track span:first-child,
+.stats-key span:first-child::before {
+  background: #3659cf;
+}
+
+.stats-track span:last-child,
+.stats-key span:last-child::before {
+  background: #b8c7f9;
+}
+
+.stats-courses,
+.stats-records {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.stats-courses {
+  max-height: 244px;
+  overflow-y: auto;
+}
+
+.stats-courses li {
+  padding: 14px 4px 10px 0;
+}
+
+.stats-course-label > :first-child {
+  font-size: 15px;
+  font-weight: 600;
+  color: #18243d;
+  overflow-wrap: anywhere;
+}
+
+.stats-course-label a:hover {
+  color: #3659cf;
+  text-decoration: underline;
+}
+
+.stats-course-bar {
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.stats-track {
+  flex: 1;
+  display: flex;
+  height: 9px;
+  border-radius: 6px;
+  background: #f0f3fa;
+  overflow: hidden;
+}
+
+.stats-records {
+  margin: 8px 0;
+}
+
+.stats-records li {
+  display: grid;
+  grid-template-columns: 100px 1fr auto auto;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 0;
+}
+
+.stats-records li + li {
+  border-top: 1px solid #edf0f6;
+}
+
+.stats-description {
+  overflow-wrap: anywhere;
+}
+
+.stats-description span {
+  display: block;
+  white-space: pre-wrap;
+  margin-top: 4px;
+}
+
+.stats-empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 12px 0 6px;
+}
+
+.stats-empty > .anticon {
+  color: #8299df;
+  font-size: 32px;
+}
+
+@container (max-width: 790px) {
+  .stats-panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stats-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stats-metrics > div:nth-child(odd) {
+    border-left: none;
+    padding-left: 0;
+  }
+}
+
+@container (max-width: 520px) {
+  .stats-panel {
+    padding: 16px;
+  }
+
+  .stats-metrics strong {
+    font-size: 23px;
+    overflow-wrap: anywhere;
+  }
+
+  .stats-records li {
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+
+  .stats-description {
+    grid-row: 2;
+  }
+}
+
+@container (max-width: 370px) {
+  .stats-metrics .stats-symbol,
+  .stats-metrics .ant-progress {
+    display: none;
+  }
+}
