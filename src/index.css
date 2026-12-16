@@ -22,9 +22,92 @@ body {
   overflow-y: auto;
 }
 
-/* 窄屏下让内容区留白收一点 */
+.study-nav {
+  border-right: 1px solid #e2e7f0;
+}
+
+.study-nav .study-brand {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 24px;
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+  color: #18243d;
+}
+
+.study-brand .anticon {
+  background: #3659cf;
+  color: white;
+  font-size: 20px;
+  padding: 7px;
+  border-radius: 10px;
+}
+
+.study-nav .ant-menu-inline {
+  padding: 12px 8px;
+}
+
+.study-nav .ant-menu-item-selected {
+  font-weight: 600;
+}
+
+.study-nav.ant-layout-sider-collapsed .study-brand {
+  justify-content: center;
+  padding: 0;
+}
+
+.ant-layout-header.study-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  padding: 0 28px;
+  border-bottom: 1px solid #e2e7f0;
+}
+
+.study-section {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.study-storage {
+  display: flex;
+  gap: 7px;
+  font-size: 13px;
+  color: #62708a;
+}
+
+.study-content {
+  width: 100%;
+  max-width: 1420px;
+  margin: 0 auto;
+  padding: 32px 36px;
+}
+
 @media (max-width: 768px) {
-  .ant-layout-content {
-    padding: 8px !important;
+  .ant-layout-header.study-bar {
+    padding: 0 12px;
+    height: 56px;
+  }
+  .study-content {
+    padding: 20px 14px;
+  }
+  .study-storage {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 430px) {
+  .study-storage .anticon {
+    display: none;
+  }
+  .ant-layout-header.study-bar {
+    gap: 5px;
+    padding: 0 8px;
   }
 }
