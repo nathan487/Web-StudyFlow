@@ -1,6 +1,9 @@
 import { create } from 'zustand'
 import type { Course, CourseInput } from '@/types'
 import * as api from '@/storage/mockApi'
+import { useNotesStore } from './notesStore'
+import { useTasksStore } from './tasksStore'
+import { useRecordsStore } from './recordsStore'
 
 interface CoursesState {
   courses: Course[]
@@ -42,5 +45,10 @@ export const useCoursesStore = create<CoursesState>((set, get) => ({
   remove: async (id, cascade = false) => {
     await api.deleteCourse(id, cascade)
     set({ courses: get().courses.filter((c) => c.id !== id) })
+    // 级联会修改其它集合，读取已落库的结果，避免继续显示旧关联。
+    await Promise.all([
+      useRecordsStore.getState().fetch(),
+      ...(cascade ? [useTasksStore.getState().fetch(), useNotesStore.getState().fetch()] : []),
+    ])
   },
 }))

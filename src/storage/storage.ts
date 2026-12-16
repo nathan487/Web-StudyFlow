@@ -1,4 +1,4 @@
-import type { AppSettings } from '@/types'
+import { ApiError, type AppSettings } from '@/types'
 
 export const SCHEMA_VERSION = 1
 
@@ -10,13 +10,13 @@ export const KEYS = {
   settings: 'studyflow_settings',
 } as const
 
-// 读失败回退默认值，避免整页白屏
+// 只有键确实不存在时才用默认值，避免覆盖无法解析的原始数据。
 export function readJson<T>(key: string, fallback: T): T {
   try {
     const raw = localStorage.getItem(key)
-    return raw ? (JSON.parse(raw) as T) : fallback
+    return raw === null ? fallback : (JSON.parse(raw) as T)
   } catch {
-    return fallback
+    throw new ApiError('STORAGE', `无法读取 ${key}，请检查浏览器权限或恢复有效备份`)
   }
 }
 
@@ -25,7 +25,7 @@ export function writeJson(key: string, value: unknown): void {
   try {
     localStorage.setItem(key, JSON.stringify(value))
   } catch {
-    throw new Error(`本地存储写入失败，可能是容量已满：${key}`)
+    throw new ApiError('STORAGE', `本地存储写入失败，可能是容量已满：${key}`)
   }
 }
 
@@ -41,6 +41,12 @@ export function writeSettings(patch: Partial<AppSettings>): AppSettings {
 
 // 首次打开时灌入示例数据
 export function ensureSeeded(seed: () => void): void {
-  if (!localStorage.getItem(KEYS.courses)) seed()
-  writeSettings({ schemaVersion: SCHEMA_VERSION })
+  try {
+    if (Object.values(KEYS).every((key) => localStorage.getItem(key) === null)) seed()
+    if (localStorage.getItem(KEYS.settings) === null)
+      writeSettings({ schemaVersion: SCHEMA_VERSION })
+  } catch (error) {
+    if (error instanceof ApiError) throw error
+    throw new ApiError('STORAGE', '请允许浏览器访问本地存储后重试')
+  }
 }

@@ -50,6 +50,8 @@ export interface AppSettings {
 
 export type CourseInput = Omit<Course, 'id' | 'createdAt' | 'updatedAt'>
 export type TaskInput = Omit<Task, 'id' | 'createdAt' | 'updatedAt' | 'completedAt'>
+export type NoteInput = Omit<Note, 'id' | 'createdAt' | 'updatedAt'>
+export type StudyRecordInput = Omit<StudyRecord, 'id'>
 
 /** 统一错误：code 用于区分「未找到 / 校验失败 / 冲突 / 存储失败」 */
 export class ApiError extends Error {

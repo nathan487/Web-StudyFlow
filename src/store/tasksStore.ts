@@ -53,7 +53,7 @@ export const useTasksStore = create<TasksState>((set, get) => ({
 }))
 
 // 统计模块只读这两个选择器，不要直接改 tasks 数组
-export const selectTasksByCourse = (courseId: string) => (s: TasksState) =>
-  s.tasks.filter((t) => t.courseId === courseId)
+export const selectTasksByCourse = (courseId?: string) => (s: TasksState) =>
+  courseId === undefined ? s.tasks : s.tasks.filter((t) => t.courseId === courseId)
 
 export const selectCompletionRate = (s: TasksState) => completionRate(s.tasks)
