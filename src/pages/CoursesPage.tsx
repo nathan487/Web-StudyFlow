@@ -1,40 +1,66 @@
 import { useEffect, useState } from 'react'
-import { Alert, App, Button, Empty, Space, Typography } from 'antd'
+import { Alert, App, Button, Empty, Input, Select, Space, Typography } from 'antd'
+import { SearchOutlined } from '@ant-design/icons'
 import { PlusOutlined } from '@ant-design/icons'
+import { useNavigate } from 'react-router-dom'
 import type { Course, CourseInput } from '@/types'
 import CourseForm from '@/features/courses/CourseForm'
 import CourseTable from '@/features/courses/CourseTable'
+import NoteData from '@/features/notes/NoteData'
 import { useCoursesStore } from '@/store/coursesStore'
+import { useNotesStore } from '@/store/notesStore'
 import { useTasksStore } from '@/store/tasksStore'
 import { countCourseDependents } from '@/storage/mockApi'
+import '@/features/notes/course-notes.css'
 
 // 课程管理：列表、新建/编辑、删除前检查关联任务和笔记
 export default function CoursesPage() {
-  const { modal } = App.useApp()
+  const { modal, message } = App.useApp()
+  const navigate = useNavigate()
   const courses = useCoursesStore((s) => s.courses)
   const loading = useCoursesStore((s) => s.loading)
   const error = useCoursesStore((s) => s.error)
   const tasks = useTasksStore((s) => s.tasks)
+  const notes = useNotesStore((s) => s.notes)
   const [formOpen, setFormOpen] = useState(false)
   const [editing, setEditing] = useState<Course | null>(null)
   const [actionError, setActionError] = useState<string>()
+  const [keyword, setKeyword] = useState('')
+  const [term, setTerm] = useState<string>()
 
   useEffect(() => {
-    useCoursesStore.getState().fetch()
     useTasksStore.getState().fetch()
   }, [])
 
-  const taskCounts = tasks.reduce<Record<string, number>>((acc, t) => {
-    acc[t.courseId] = (acc[t.courseId] ?? 0) + 1
-    return acc
-  }, {})
+  const countBy = <T extends { courseId?: string }>(items: T[]) =>
+    items.reduce<Record<string, number>>((acc, item) => {
+      if (item.courseId) acc[item.courseId] = (acc[item.courseId] ?? 0) + 1
+      return acc
+    }, {})
+
+  const taskCounts = countBy(tasks)
+  const noteCounts = countBy(notes)
+  const terms = Array.from(new Set(courses.map((c) => c.term).filter((t): t is string => !!t)))
+  const kw = keyword.trim().toLowerCase()
+  const visible = courses.filter(
+    (c) =>
+      (!term || c.term === term) &&
+      (!kw || [c.name, c.teacher, c.description].some((v) => v?.toLowerCase().includes(kw))),
+  )
 
   const handleSubmit = async (input: CourseInput) => {
     setActionError(undefined)
     try {
-      if (editing) await useCoursesStore.getState().update(editing.id, input)
-      else await useCoursesStore.getState().create(input)
-      setFormOpen(false)
+      if (editing) {
+        await useCoursesStore.getState().update(editing.id, input)
+        setFormOpen(false)
+        message.success('课程已更新')
+      } else {
+        const created = await useCoursesStore.getState().create(input)
+        setFormOpen(false)
+        message.success('课程已创建')
+        navigate(`/courses/${encodeURIComponent(created.id)}`)
+      }
     } catch (err) {
       setActionError((err as Error).message)
     }
@@ -65,10 +91,10 @@ export default function CoursesPage() {
   }
 
   return (
-    <>
+    <NoteData>
       <Space style={{ justifyContent: 'space-between', width: '100%', marginBottom: 16 }}>
         <Typography.Paragraph type="secondary" style={{ margin: 0 }}>
-          课程名称、教师、学期，以及每门课的任务数。
+          课程名称、教师、学期，以及每门课的任务数和笔记数。
         </Typography.Paragraph>
         <Button
           type="primary"
@@ -86,13 +112,33 @@ export default function CoursesPage() {
         <Alert type="error" showIcon message={actionError ?? error} style={{ marginBottom: 16 }} closable />
       )}
 
+      <Space wrap style={{ marginBottom: 16 }}>
+        <Input
+          allowClear
+          prefix={<SearchOutlined />}
+          placeholder="按课程名、教师或简介搜索"
+          style={{ width: 240 }}
+          value={keyword}
+          onChange={(e) => setKeyword(e.target.value)}
+        />
+        <Select
+          allowClear
+          placeholder="全部学期"
+          style={{ width: 150 }}
+          value={term}
+          options={terms.map((t) => ({ value: t, label: t }))}
+          onChange={(v?: string) => setTerm(v)}
+        />
+      </Space>
+
       {!loading && courses.length === 0 ? (
         <Empty description="还没有课程" />
       ) : (
         <CourseTable
-          courses={courses}
+          courses={visible}
           loading={loading}
           taskCounts={taskCounts}
+          noteCounts={noteCounts}
           onEdit={(course) => {
             setEditing(course)
             setFormOpen(true)
@@ -102,6 +148,6 @@ export default function CoursesPage() {
       )}
 
       <CourseForm open={formOpen} initial={editing} onCancel={() => setFormOpen(false)} onSubmit={handleSubmit} />
-    </>
+    </NoteData>
   )
 }

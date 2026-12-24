@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Alert, Button, Space, Typography } from 'antd'
+import { Alert, App, Button, Space, Typography } from 'antd'
 import { PlusOutlined } from '@ant-design/icons'
+import { useSearchParams } from 'react-router-dom'
 import type { Task, TaskInput } from '@/types'
 import TaskFilters, { type TaskFilterValue } from '@/features/tasks/TaskFilters'
 import TaskForm from '@/features/tasks/TaskForm'
@@ -10,6 +11,8 @@ import { useTasksStore } from '@/store/tasksStore'
 
 // 任务管理：筛选、新建/编辑、完成状态切换、删除
 export default function TasksPage() {
+  const { message } = App.useApp()
+  const [params] = useSearchParams()
   const courses = useCoursesStore((s) => s.courses)
   const tasks = useTasksStore((s) => s.tasks)
   const loading = useTasksStore((s) => s.loading)
@@ -24,6 +27,13 @@ export default function TasksPage() {
     useTasksStore.getState().fetch()
   }, [])
 
+  useEffect(() => {
+    if (params.get('new') === '1') {
+      setEditing(null)
+      setFormOpen(true)
+    }
+  }, [params])
+
   const filtered = tasks.filter(
     (t) =>
       (!filter.courseId || t.courseId === filter.courseId) &&
@@ -37,6 +47,7 @@ export default function TasksPage() {
       if (editing) await useTasksStore.getState().update(editing.id, input)
       else await useTasksStore.getState().create(input)
       setFormOpen(false)
+      message.success(editing ? '任务已更新' : '任务已创建')
     } catch (err) {
       setActionError((err as Error).message)
     }

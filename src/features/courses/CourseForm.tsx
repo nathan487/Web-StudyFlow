@@ -34,7 +34,7 @@ export default function CourseForm({ open, initial, onCancel, onSubmit }: Props)
     <Modal
       open={open}
       title={initial ? '编辑课程' : '新建课程'}
-      okText="保存"
+      okText={initial ? '保存' : '创建课程'}
       cancelText="取消"
       onCancel={onCancel}
       onOk={handleOk}
