@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Alert, App, Button, Space, Typography } from 'antd'
 import { PlusOutlined } from '@ant-design/icons'
-import { useSearchParams } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import type { Task, TaskInput } from '@/types'
 import TaskFilters, { type TaskFilterValue } from '@/features/tasks/TaskFilters'
 import TaskForm from '@/features/tasks/TaskForm'
@@ -12,7 +12,8 @@ import { useTasksStore } from '@/store/tasksStore'
 // 任务管理：筛选、新建/编辑、完成状态切换、删除
 export default function TasksPage() {
   const { message } = App.useApp()
-  const [params] = useSearchParams()
+  const location = useLocation()
+  const navigate = useNavigate()
   const courses = useCoursesStore((s) => s.courses)
   const tasks = useTasksStore((s) => s.tasks)
   const loading = useTasksStore((s) => s.loading)
@@ -27,12 +28,14 @@ export default function TasksPage() {
     useTasksStore.getState().fetch()
   }, [])
 
+  // ?new=1 打开弹窗后把参数清掉，保证再次点击快捷新增仍能重新打开
   useEffect(() => {
-    if (params.get('new') === '1') {
+    if (new URLSearchParams(location.search).get('new') === '1') {
       setEditing(null)
       setFormOpen(true)
+      navigate('/tasks', { replace: true })
     }
-  }, [params])
+  }, [location.key, location.search, navigate])
 
   const filtered = tasks.filter(
     (t) =>
