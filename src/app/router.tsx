@@ -2,6 +2,7 @@ import { createHashRouter, Navigate } from 'react-router-dom'
 import AppLayout from '@/components/layout/AppLayout'
 import DashboardPage from '@/pages/DashboardPage'
 import CoursesPage from '@/pages/CoursesPage'
+import CourseDetailPage from '@/pages/CourseDetailPage'
 import TasksPage from '@/pages/TasksPage'
 import NotesPage from '@/pages/NotesPage'
 import NoteEditorPage from '@/pages/NoteEditorPage'
@@ -20,6 +21,7 @@ export const router = createHashRouter([
       { index: true, element: <Navigate to="/dashboard" replace /> },
       { path: 'dashboard', element: <DashboardPage /> },
       { path: 'courses', element: <CoursesPage /> },
+      { path: 'courses/:id', element: <CourseDetailPage /> },
       { path: 'tasks', element: <TasksPage /> },
       { path: 'notes', element: <NotesPage /> },
       { path: 'notes/:id', element: <NoteEditorPage /> },
