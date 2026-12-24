@@ -65,8 +65,9 @@ const timestamp = (value: unknown) =>
 
 function checkSettings(settings: AppSettings) {
   check(settings?.schemaVersion === SCHEMA_VERSION, '不支持此数据版本')
-  const { theme } = settings
+  const { theme, weekStartsOn } = settings
   check(theme === undefined || theme === 'light' || theme === 'dark', '主题设置无效')
+  check(weekStartsOn === undefined || weekStartsOn === 0 || weekStartsOn === 1, '周起始日设置无效')
 }
 
 // 旧版本删课后可能留下悬空的学习记录。仅本机启动时解除关联，保留分钟数。

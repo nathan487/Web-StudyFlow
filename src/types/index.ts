@@ -45,6 +45,7 @@ export interface StudyRecord {
 
 export interface AppSettings {
   theme?: 'light' | 'dark'
+  weekStartsOn?: 0 | 1
   schemaVersion: number
 }
 

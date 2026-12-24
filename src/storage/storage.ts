@@ -6,7 +6,8 @@ export const KEYS = {
   courses: 'studyflow_courses',
   tasks: 'studyflow_tasks',
   notes: 'studyflow_notes',
-  records: 'studyflow_records',
+  records: 'studyflow_study_records',
+  legacyRecords: 'studyflow_records',
   settings: 'studyflow_settings',
 } as const
 
@@ -42,6 +43,12 @@ export function writeSettings(patch: Partial<AppSettings>): AppSettings {
 // 首次打开时灌入示例数据
 export function ensureSeeded(seed: () => void): void {
   try {
+    // 旧键名迁移：学习记录改用文档建议的 studyflow_study_records
+    const legacy = localStorage.getItem(KEYS.legacyRecords)
+    if (legacy !== null && localStorage.getItem(KEYS.records) === null) {
+      localStorage.setItem(KEYS.records, legacy)
+      localStorage.removeItem(KEYS.legacyRecords)
+    }
     if (Object.values(KEYS).every((key) => localStorage.getItem(key) === null)) seed()
     if (localStorage.getItem(KEYS.settings) === null)
       writeSettings({ schemaVersion: SCHEMA_VERSION })

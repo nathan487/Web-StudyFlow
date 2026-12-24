@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button, Layout, Menu } from 'antd'
+import { Button, Dropdown, Layout, Menu } from 'antd'
 import {
   AppstoreOutlined,
   BookOutlined,
@@ -8,6 +8,7 @@ import {
   LineChartOutlined,
   MenuFoldOutlined,
   MenuUnfoldOutlined,
+  PlusOutlined,
   SettingOutlined,
   DatabaseOutlined,
   ReadFilled,
@@ -73,6 +74,19 @@ export default function AppLayout() {
             onClick={() => setCollapsed((v) => !v)}
           />
           <span className="study-section">{active?.label ?? 'StudyFlow'}</span>
+          <Dropdown
+            menu={{
+              items: [
+                { key: '/tasks?new=1', label: '新建任务' },
+                { key: '/notes/new', label: '新建笔记' },
+              ],
+              onClick: ({ key }) => navigate(key),
+            }}
+          >
+            <Button className="study-quick-add" icon={<PlusOutlined />}>
+              <span className="study-quick-text">快捷新增</span>
+            </Button>
+          </Dropdown>
           <span className="study-storage">
             <DatabaseOutlined />
             数据保存在本机浏览器
