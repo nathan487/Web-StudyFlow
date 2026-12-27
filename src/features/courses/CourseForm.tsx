@@ -47,11 +47,24 @@ export default function CourseForm({ open, initial, onCancel, onSubmit }: Props)
         preserve={false}
         initialValues={
           initial
-            ? { name: initial.name, teacher: initial.teacher, term: initial.term, description: initial.description, color: initial.color }
+            ? {
+                name: initial.name,
+                teacher: initial.teacher,
+                term: initial.term,
+                description: initial.description,
+                color: initial.color,
+              }
             : { name: '', teacher: '', term: '', description: '' }
         }
       >
-        <Form.Item name="name" label="课程名称" rules={[{ required: true, message: '请输入课程名称' }, { max: 40, message: '最多 40 个字' }]}>
+        <Form.Item
+          name="name"
+          label="课程名称"
+          rules={[
+            { required: true, message: '请输入课程名称' },
+            { max: 40, message: '最多 40 个字' },
+          ]}
+        >
           <Input placeholder="例如：Web 编程" maxLength={40} />
         </Form.Item>
         <Form.Item name="teacher" label="教师">

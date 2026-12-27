@@ -19,7 +19,15 @@ interface Props {
 }
 
 // 任务表格：勾选切换完成状态，截止日期过期标红
-export default function TaskTable({ tasks, courses, loading, showCourse = true, onToggle, onEdit, onRemove }: Props) {
+export default function TaskTable({
+  tasks,
+  courses,
+  loading,
+  showCourse = true,
+  onToggle,
+  onEdit,
+  onRemove,
+}: Props) {
   const courseName = (id: string) => courses.find((c) => c.id === id)?.name ?? '未知课程'
 
   return (
@@ -35,20 +43,35 @@ export default function TaskTable({ tasks, courses, loading, showCourse = true, 
           key: 'status',
           width: 60,
           render: (_, task) => (
-            <Checkbox checked={task.status === 'done'} onChange={() => onToggle(task)} aria-label="切换完成状态" />
+            <Checkbox
+              checked={task.status === 'done'}
+              onChange={() => onToggle(task)}
+              aria-label="切换完成状态"
+            />
           ),
         },
         {
           title: '标题',
           dataIndex: 'title',
           render: (title: string, task) => (
-            <span style={{ textDecoration: task.status === 'done' ? 'line-through' : undefined, color: task.status === 'done' ? '#999' : undefined }}>
+            <span
+              style={{
+                textDecoration: task.status === 'done' ? 'line-through' : undefined,
+                color: task.status === 'done' ? '#999' : undefined,
+              }}
+            >
               {title}
             </span>
           ),
         },
         ...(showCourse
-          ? [{ title: '课程', key: 'course', render: (_: unknown, task: Task) => courseName(task.courseId) }]
+          ? [
+              {
+                title: '课程',
+                key: 'course',
+                render: (_: unknown, task: Task) => courseName(task.courseId),
+              },
+            ]
           : []),
         {
           title: '截止日期',
@@ -83,7 +106,12 @@ export default function TaskTable({ tasks, courses, loading, showCourse = true, 
                       </Button>
                     )}
                     {onRemove && (
-                      <Popconfirm title={`删除任务「${task.title}」？`} okText="删除" cancelText="取消" onConfirm={() => onRemove(task)}>
+                      <Popconfirm
+                        title={`删除任务「${task.title}」？`}
+                        okText="删除"
+                        cancelText="取消"
+                        onConfirm={() => onRemove(task)}
+                      >
                         <Button type="link" size="small" danger>
                           删除
                         </Button>

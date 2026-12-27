@@ -88,7 +88,13 @@ export default function TasksPage() {
       </div>
 
       {(actionError || error) && (
-        <Alert type="error" showIcon message={actionError ?? error} style={{ marginBottom: 16 }} closable />
+        <Alert
+          type="error"
+          showIcon
+          message={actionError ?? error}
+          style={{ marginBottom: 16 }}
+          closable
+        />
       )}
 
       <TaskTable
@@ -103,7 +109,13 @@ export default function TasksPage() {
         onRemove={(task) => run(() => useTasksStore.getState().remove(task.id))}
       />
 
-      <TaskForm open={formOpen} initial={editing} courses={courses} onCancel={() => setFormOpen(false)} onSubmit={handleSubmit} />
+      <TaskForm
+        open={formOpen}
+        initial={editing}
+        courses={courses}
+        onCancel={() => setFormOpen(false)}
+        onSubmit={handleSubmit}
+      />
     </>
   )
 }

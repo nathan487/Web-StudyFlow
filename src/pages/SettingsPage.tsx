@@ -125,7 +125,11 @@ export default function SettingsPage() {
           <Button icon={<DownloadOutlined />} loading={busy} onClick={handleExport}>
             导出 JSON
           </Button>
-          <Upload accept=".json,application/json" showUploadList={false} beforeUpload={handleImport}>
+          <Upload
+            accept=".json,application/json"
+            showUploadList={false}
+            beforeUpload={handleImport}
+          >
             <Button icon={<InboxOutlined />}>导入 JSON</Button>
           </Upload>
           <Button
@@ -146,7 +150,13 @@ export default function SettingsPage() {
             danger
             icon={<DeleteOutlined />}
             onClick={() =>
-              confirmAction('清空全部数据', '会删除所有课程、任务、笔记和学习记录，且不可恢复。', '清空数据', clearData, '已清空数据')
+              confirmAction(
+                '清空全部数据',
+                '会删除所有课程、任务、笔记和学习记录，且不可恢复。',
+                '清空数据',
+                clearData,
+                '已清空数据',
+              )
             }
           >
             清空数据

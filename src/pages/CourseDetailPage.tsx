@@ -27,7 +27,10 @@ function CourseDetailContent() {
   const [editing, setEditing] = useState<Task | null>(null)
 
   useEffect(() => {
-    useTasksStore.getState().fetch().then(() => setTasksReady(true))
+    useTasksStore
+      .getState()
+      .fetch()
+      .then(() => setTasksReady(true))
   }, [])
 
   const course = courses.find((c) => c.id === id)
@@ -77,13 +80,26 @@ function CourseDetailContent() {
 
   return (
     <>
-      <Button type="link" icon={<ArrowLeftOutlined />} style={{ paddingLeft: 0 }} onClick={() => navigate('/courses')}>
+      <Button
+        type="link"
+        icon={<ArrowLeftOutlined />}
+        style={{ paddingLeft: 0 }}
+        onClick={() => navigate('/courses')}
+      >
         返回课程列表
       </Button>
 
       <Space style={{ justifyContent: 'space-between', width: '100%', marginBottom: 8 }}>
         <Space>
-          <span style={{ width: 12, height: 12, borderRadius: '50%', display: 'inline-block', background: course.color ?? '#bfbfbf' }} />
+          <span
+            style={{
+              width: 12,
+              height: 12,
+              borderRadius: '50%',
+              display: 'inline-block',
+              background: course.color ?? '#bfbfbf',
+            }}
+          />
           <Typography.Title level={4} style={{ margin: 0 }}>
             {course.name}
           </Typography.Title>
@@ -99,9 +115,13 @@ function CourseDetailContent() {
         <Tag>任务：{courseTasks.length}</Tag>
         <Tag>笔记：{notes.length}</Tag>
       </Space>
-      {course.description && <Typography.Paragraph type="secondary">{course.description}</Typography.Paragraph>}
+      {course.description && (
+        <Typography.Paragraph type="secondary">{course.description}</Typography.Paragraph>
+      )}
 
-      {error && <Alert type="error" showIcon message={error} style={{ marginBottom: 16 }} closable />}
+      {error && (
+        <Alert type="error" showIcon message={error} style={{ marginBottom: 16 }} closable />
+      )}
 
       <Space style={{ justifyContent: 'space-between', width: '100%', margin: '16px 0 12px' }}>
         <Typography.Title level={5} style={{ margin: 0 }}>
@@ -146,7 +166,13 @@ function CourseDetailContent() {
         />
       )}
 
-      <TaskForm open={formOpen} initial={editing} courses={courses} onCancel={() => setFormOpen(false)} onSubmit={handleSubmit} />
+      <TaskForm
+        open={formOpen}
+        initial={editing}
+        courses={courses}
+        onCancel={() => setFormOpen(false)}
+        onSubmit={handleSubmit}
+      />
     </>
   )
 }

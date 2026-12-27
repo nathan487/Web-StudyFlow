@@ -109,7 +109,13 @@ export default function CoursesPage() {
       </Space>
 
       {(actionError || error) && (
-        <Alert type="error" showIcon message={actionError ?? error} style={{ marginBottom: 16 }} closable />
+        <Alert
+          type="error"
+          showIcon
+          message={actionError ?? error}
+          style={{ marginBottom: 16 }}
+          closable
+        />
       )}
 
       <Space wrap style={{ marginBottom: 16 }}>
@@ -147,7 +153,12 @@ export default function CoursesPage() {
         />
       )}
 
-      <CourseForm open={formOpen} initial={editing} onCancel={() => setFormOpen(false)} onSubmit={handleSubmit} />
+      <CourseForm
+        open={formOpen}
+        initial={editing}
+        onCancel={() => setFormOpen(false)}
+        onSubmit={handleSubmit}
+      />
     </NoteData>
   )
 }

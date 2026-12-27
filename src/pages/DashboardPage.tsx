@@ -1,5 +1,18 @@
 import { useEffect, useState } from 'react'
-import { Alert, Button, Card, Col, Empty, List, Row, Skeleton, Space, Statistic, Tag, Typography } from 'antd'
+import {
+  Alert,
+  Button,
+  Card,
+  Col,
+  Empty,
+  List,
+  Row,
+  Skeleton,
+  Space,
+  Statistic,
+  Tag,
+  Typography,
+} from 'antd'
 import { PlusOutlined } from '@ant-design/icons'
 import { useNavigate } from 'react-router-dom'
 import type { Task } from '@/types'
@@ -82,7 +95,12 @@ export default function DashboardPage() {
         </Col>
         <Col xs={12} sm={6}>
           <Card size="small">
-            <Statistic title="完成率" value={completionRate(tasks) * 100} precision={0} suffix="%" />
+            <Statistic
+              title="完成率"
+              value={completionRate(tasks) * 100}
+              precision={0}
+              suffix="%"
+            />
           </Card>
         </Col>
         <Col xs={12} sm={6}>
@@ -110,7 +128,9 @@ export default function DashboardPage() {
                 <Space wrap>
                   <span>{task.title}</span>
                   <Typography.Text type="secondary">{courseName(task.courseId)}</Typography.Text>
-                  <Typography.Text type={task.dueDate && isOverdue(task.dueDate) ? 'danger' : 'secondary'}>
+                  <Typography.Text
+                    type={task.dueDate && isOverdue(task.dueDate) ? 'danger' : 'secondary'}
+                  >
                     {task.dueDate}
                   </Typography.Text>
                   {task.dueDate && isOverdue(task.dueDate) && <Tag color="red">逾期</Tag>}

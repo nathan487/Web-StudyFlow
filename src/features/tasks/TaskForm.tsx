@@ -63,14 +63,34 @@ export default function TaskForm({ open, initial, courses, onCancel, onSubmit }:
                 priority: initial.priority,
                 description: initial.description,
               }
-            : { title: '', courseId: undefined, dueDate: undefined, priority: 'medium', description: '' }
+            : {
+                title: '',
+                courseId: undefined,
+                dueDate: undefined,
+                priority: 'medium',
+                description: '',
+              }
         }
       >
-        <Form.Item name="title" label="标题" rules={[{ required: true, message: '请输入任务标题' }, { max: 60, message: '最多 60 个字' }]}>
+        <Form.Item
+          name="title"
+          label="标题"
+          rules={[
+            { required: true, message: '请输入任务标题' },
+            { max: 60, message: '最多 60 个字' },
+          ]}
+        >
           <Input placeholder="要做什么" maxLength={60} />
         </Form.Item>
-        <Form.Item name="courseId" label="所属课程" rules={[{ required: true, message: '请选择课程' }]}>
-          <Select placeholder="选择一门课程" options={courses.map((c) => ({ value: c.id, label: c.name }))} />
+        <Form.Item
+          name="courseId"
+          label="所属课程"
+          rules={[{ required: true, message: '请选择课程' }]}
+        >
+          <Select
+            placeholder="选择一门课程"
+            options={courses.map((c) => ({ value: c.id, label: c.name }))}
+          />
         </Form.Item>
         <Form.Item name="dueDate" label="截止日期">
           <DatePicker style={{ width: '100%' }} placeholder="可不填" />

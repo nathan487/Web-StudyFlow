@@ -12,7 +12,14 @@ interface Props {
 }
 
 // 课程列表：名称可进详情，操作列给编辑和删除
-export default function CourseTable({ courses, loading, taskCounts, noteCounts, onEdit, onDelete }: Props) {
+export default function CourseTable({
+  courses,
+  loading,
+  taskCounts,
+  noteCounts,
+  onEdit,
+  onDelete,
+}: Props) {
   return (
     <Table<Course>
       rowKey="id"
@@ -27,7 +34,13 @@ export default function CourseTable({ courses, loading, taskCounts, noteCounts, 
           render: (_, course) => (
             <Space>
               <span
-                style={{ width: 10, height: 10, borderRadius: '50%', display: 'inline-block', background: course.color ?? '#bfbfbf' }}
+                style={{
+                  width: 10,
+                  height: 10,
+                  borderRadius: '50%',
+                  display: 'inline-block',
+                  background: course.color ?? '#bfbfbf',
+                }}
               />
               <Link to={`/courses/${encodeURIComponent(course.id)}`}>{course.name}</Link>
             </Space>
@@ -46,7 +59,12 @@ export default function CourseTable({ courses, loading, taskCounts, noteCounts, 
               <Button type="link" size="small" onClick={() => onEdit(course)}>
                 编辑
               </Button>
-              <Popconfirm title={`删除课程「${course.name}」？`} okText="删除" cancelText="取消" onConfirm={() => onDelete(course)}>
+              <Popconfirm
+                title={`删除课程「${course.name}」？`}
+                okText="删除"
+                cancelText="取消"
+                onConfirm={() => onDelete(course)}
+              >
                 <Button type="link" size="small" danger>
                   删除
                 </Button>
